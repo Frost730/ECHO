@@ -4,7 +4,7 @@
 
 ECHO operates **without** internet connectivity, cellular towers, SIM cards, mobile data, external servers, Firebase, cloud accounts, or conventional Wi-Fi routers. It uses smartphone Wi-Fi and Bluetooth radios directly.
 
-> **Important Safety Notice:** ECHO is a peer-to-peer local radio-link application. Communication range depends on smartphone antennas, physical obstacles, and wireless interference. ECHO does **not** contact emergency services, cellular networks, or satellites, and must not be used as a replacement for certified emergency communication equipment.
+> **Note:** ECHO is an offline peer-to-peer local radio communication app. Range depends on device antennas, physical obstacles, and wireless interference. It does not connect to cellular networks, satellites, or emergency services.
 
 ---
 
@@ -20,27 +20,22 @@ ECHO operates **without** internet connectivity, cellular towers, SIM cards, mob
 
 ## Key Capabilities
 
-- **Four Real Hardware Offline Transports**:
-  - `NearbyTransport` (Primary): Google Nearby Connections (`P2P_CLUSTER` for multi-peer groups) with matching digit verification and batched multi-peer audio delivery.
-  - `WifiDirectTransport`: Android `WifiP2pManager` peer discovery, group owner/client negotiation, and local TCP sockets (no router or Google Play Services required).
-  - `BluetoothTransport`: Insecure Bluetooth Classic RFCOMM sockets secured by ECHO's X25519 + SAS layer + BLE discovery beacon advertising/scanning.
-  - `LocalHotspotTransport`: Android `startLocalOnlyHotspot()` (strictly local-only, no internet routing) with in-app live Camera2 QR scanning, star-host relay across clients, and automatic offline P2P failover if the host drops.
-- **Walkie-Talkie Channels (`CH-01 OPEN`..`CH-08 STANDBY`) + Custom Public & Private E2EE Channels**:
-  - Half-duplex Push-To-Talk floor control (`PttFloorController`), tactical roger/squelch beeps, custom channel discovery beacons, host approval for Private E2EE channels, and host key rotation on member leave/removal.
-- **Intelligent Automatic Transport Manager**: Evaluates hardware state, permissions, Google Play Services availability, and radio reliability with switch cooldown debouncing. Never falls back to the internet.
-- **Real-Time Half-Duplex PTT & Opus Voice Engine**:
-  - `AudioRecord` + `AudioTrack` low-latency streaming with `NoiseSuppressor` and `AutomaticGainControl` (when supported by device hardware).
-  - RFC 6716 Opus (`Concentus`) at 16 kHz / 48 kHz mono (20 ms frames, 12–32 kbps) with packet-loss concealment (PLC) and 16-bit PCM fallback.
-  - Bounded `JitterBuffer`, sequence tracking, stale/duplicate frame rejection, deterministic PTT floor-control arbitration, and real microphone/playback waveforms.
-- **Channels & In-Memory Text**:
-  - Open and E2EE-protected group channels, private 1-to-1 E2EE channels, QR/URI channel invites, ownership transfer, and in-memory-only session messaging with ACKs and quick tactical presets.
-- **Opt-In Decentralized Mesh Networking**:
-  - Multi-hop topology discovery, shortest-path route table, TTL/hop limits (1–3 hops), duplicate suppression, loop prevention, opt-in relay consent, and experimental voice relay toggle.
-- **Security & Privacy by Default**:
-  - Random ephemeral local device ID (no IMEI, phone number, or accounts).
-  - Hybrid static + ephemeral X25519 key agreement, HKDF-SHA-256 directional keys, AES-256-GCM authenticated encryption, 64-packet sliding replay window, and Android Keystore wrapping for the local private key.
-- **Background Foreground Service**:
-  - Persistent radio status notification with Open & Disconnect actions and `connectedDevice|microphone` foreground service types.
+- **Multi-Transport Offline Networking**:
+  - **Google Nearby Connections**: Primary multi-peer cluster discovery and group voice/text delivery.
+  - **Wi-Fi Direct**: Peer-to-peer Wi-Fi discovery and local connections without a router or Google Play Services.
+  - **Bluetooth Classic & BLE**: Direct Bluetooth discovery beacons and peer audio/text transport.
+  - **Local Hotspot**: Local-only Android hotspot mode with in-app live Camera2 QR scanning, star-host group relay, and automatic offline P2P failover if the host disconnects.
+- **Walkie-Talkie Channels (`CH-01 OPEN`..`CH-08 STANDBY`) & Custom Channels**:
+  - Half-duplex Push-To-Talk (PTT) floor control, tactical roger/squelch beeps, custom channel discovery beacons, and host approval when joining private channels.
+- **Automatic Transport Switching**: Evaluates hardware state, permissions, Google Play Services availability, and link stability without falling back to the internet.
+- **Real-Time Half-Duplex PTT Voice & Text**:
+  - Low-latency microphone capture and playback with `Opus` (`Concentus`) at 16 kHz / 48 kHz mono (20 ms frames, 12–32 kbps), packet-loss concealment (PLC), and 16-bit PCM fallback.
+  - Jitter buffering, duplicate/stale frame handling, deterministic PTT floor arbitration, and real-time audio waveforms.
+  - Group and 1-to-1 channel messaging with delivery acknowledgments, quick tactical presets, and QR/URI channel invites.
+- **Opt-In Decentralized Mesh Relay**:
+  - Multi-hop topology discovery, shortest-path routing, configurable hop limits (1–3 hops), loop prevention, opt-in text relay, and experimental voice relay toggle.
+- **Foreground Radio Service**:
+  - Persistent status notification with Open & Disconnect actions to keep active sessions running reliably.
 
 ---
 
@@ -71,14 +66,3 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```powershell
 .\gradlew.bat testDebugUnitTest lintDebug
 ```
-
-### Release Build & Secure Signing Instructions
-
-Release builds have minification (`R8`) and resource shrinking enabled in `app/build.gradle.kts`. Never commit keystore files or credentials to version control (`.gitignore` excludes `*.jks` and `*.keystore`).
-
-1. Generate a release keystore outside the repo:
-   ```powershell
-   keytool -genkey -v -keystore C:\secure\echo-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias echo-release
-   ```
-2. Configure a `signingConfigs { create("release") { ... } }` block reading credentials from environment variables (`ECHO_KEYSTORE_PATH`, `ECHO_STORE_PASS`, `ECHO_KEY_ALIAS`, `ECHO_KEY_PASS`) or a git-ignored `keystore.properties`.
-3. Build with `.\gradlew.bat assembleRelease`.
