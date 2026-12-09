@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.ECHO" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/echo_bg_main</item>
+        <item name="android:statusBarColor">@color/echo_bg_main</item>
+        <item name="android:navigationBarColor">@color/echo_bg_secondary</item>
+    </style>
+
+    <style name="Theme.ECHO.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/echo_bg_main</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_echo_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.ECHO</item>
+    </style>
+</resources>

@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Tactical concentric radio wave & PTT emblem -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#62E5A0"
+        android:strokeAlpha="0.35"
+        android:strokeWidth="2.2"
+        android:pathData="M31,37 A30,30 0 0,0 31,71" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#62E5A0"
+        android:strokeAlpha="0.35"
+        android:strokeWidth="2.2"
+        android:pathData="M77,37 A30,30 0 0,1 77,71" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#62E5A0"
+        android:strokeAlpha="0.7"
+        android:strokeWidth="2.5"
+        android:pathData="M38,42 A21,21 0 0,0 38,66" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#62E5A0"
+        android:strokeAlpha="0.7"
+        android:strokeWidth="2.5"
+        android:pathData="M70,42 A21,21 0 0,1 70,66" />
+    <path
+        android:fillColor="#101E24"
+        android:strokeColor="#62E5A0"
+        android:strokeWidth="2.5"
+        android:pathData="M54,40 A14,14 0 1,1 53.99,40 Z" />
+    <path
+        android:fillColor="#62E5A0"
+        android:pathData="M54,48 A6,6 0 1,1 53.99,48 Z" />
+</vector>

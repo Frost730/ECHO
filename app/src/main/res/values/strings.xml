@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">ECHO</string>
+    <string name="notification_channel_session_name">Active Radio Session</string>
+    <string name="notification_channel_session_desc">Persistent status while an offline ECHO radio session is active</string>
+    <string name="notification_channel_sos_name">Emergency SOS Alerts</string>
+    <string name="notification_channel_sos_desc">High-priority local offline SOS alerts from nearby devices</string>
+</resources>
